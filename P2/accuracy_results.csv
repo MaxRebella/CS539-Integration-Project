@@ -1,0 +1,10 @@
+test set,mode,n,accuracy,macro-F1
+PlantVillage,full,675,0.942,0.933
+PlantVillage,center,675,0.942,0.934
+PlantVillage,sam,675,0.942,0.934
+PlantDoc,full,262,0.412,0.230
+PlantDoc (test folder only),full,27,0.407,0.290
+PlantDoc,center,262,0.424,0.245
+PlantDoc (test folder only),center,27,0.370,0.237
+PlantDoc,sam,262,0.427,0.247
+PlantDoc (test folder only),sam,27,0.407,0.257

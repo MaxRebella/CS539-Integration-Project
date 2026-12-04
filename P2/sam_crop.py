@@ -73,7 +73,7 @@ def crop_from_mask(image, mask, pad=0.10, min_area=0.05, size=SIZE):
     return image.crop(box).resize((size, size)), False
 
 
-def crop_leaf(image, predictor, mode="best_score", pad=0.10, min_area=0.05, size=SIZE):
+def crop_leaf(image, predictor, mode="largest", pad=0.10, min_area=0.05, size=SIZE):
     """PIL image -> 224 x 224 leaf crop. The one function P3/P4 need."""
     mask = get_mask(image, predictor, mode)
     crop, _ = crop_from_mask(image, mask, pad, min_area, size)
