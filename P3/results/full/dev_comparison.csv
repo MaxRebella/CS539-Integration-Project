@@ -1,0 +1,2 @@
+mode,arm,split_unit,train_n,dev_n,best_epoch,dev_accuracy,dev_macro_f1,threshold,dev_accepted_coverage,dev_accepted_accuracy,dev_recall_healthy,dev_support_healthy,dev_recall_early_blight,dev_support_early_blight,dev_recall_late_blight,dev_support_late_blight
+full,no_sam,p1_compatible_stratified_image_split_PRELIMINARY,3145,675,8,0.9911111111111112,0.9906879252418793,0.537041962146759,1.0,0.9911111111111112,0.9957983193277311,238,0.9933333333333333,150,0.9860627177700348,287

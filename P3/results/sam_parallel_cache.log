@@ -1,0 +1,111 @@
+REAL parallel SAM: 483 already valid; 492 remaining; 3 workers x 2 CPU threads
+PARALLEL worker 2: 164 real images, CPU threads=2PARALLEL worker 1: 164 real images, CPU threads=2PARALLEL worker 0: 164 real images, CPU threads=2
+
+
+/home/ubuntu/P3_real_run/run_parallel_sam_cache.py:31: RuntimeWarning: Frozen SAM is running on CPU; building the crop cache may be very slow. A GPU is recommended.
+  info = cache_sam_crops(rows, directory, device='cpu', pad=.10)
+/home/ubuntu/P3_real_run/run_parallel_sam_cache.py:31: RuntimeWarning: Frozen SAM is running on CPU; building the crop cache may be very slow. A GPU is recommended.
+  info = cache_sam_crops(rows, directory, device='cpu', pad=.10)
+/home/ubuntu/P3_real_run/run_parallel_sam_cache.py:31: RuntimeWarning: Frozen SAM is running on CPU; building the crop cache may be very slow. A GPU is recommended.
+  info = cache_sam_crops(rows, directory, device='cpu', pad=.10)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/ubuntu/p3_test_env/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/ubuntu/p3_test_env/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/ubuntu/p3_test_env/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+crop cache: generated=25, reused=0, requested=164
+crop cache: generated=25, reused=0, requested=164
+crop cache: generated=25, reused=0, requested=164
+crop cache: generated=50, reused=0, requested=164
+crop cache: generated=50, reused=0, requested=164
+crop cache: generated=50, reused=0, requested=164
+crop cache: generated=75, reused=0, requested=164
+crop cache: generated=75, reused=0, requested=164
+crop cache: generated=75, reused=0, requested=164
+crop cache: generated=100, reused=0, requested=164
+crop cache: generated=100, reused=0, requested=164
+crop cache: generated=100, reused=0, requested=164
+crop cache: generated=125, reused=0, requested=164
+crop cache: generated=125, reused=0, requested=164
+crop cache: generated=125, reused=0, requested=164
+crop cache: generated=150, reused=0, requested=164
+crop cache: generated=150, reused=0, requested=164
+crop cache: generated=150, reused=0, requested=164
+PARALLEL worker 2 completed: 164 generated, 0 reused
+PARALLEL worker 0 completed: 164 generated, 0 reused
+PARALLEL worker 1 completed: 164 generated, 0 reused
+REAL pilot SAM cache COMPLETE and all 975 source/crop hashes validated.
+{
+  "crop_root": "/home/ubuntu/P3_real_run/sam_crop_cache",
+  "manifest_path": "/home/ubuntu/P3_real_run/sam_crop_cache/crop_manifest.csv",
+  "settings_path": "/home/ubuntu/P3_real_run/sam_crop_cache/settings.json",
+  "settings_sha256": "e387860b00ccef2a4c2e176f2fae541d6cd493f41b9a83ac2b2590ae5c148c74",
+  "requested": 975,
+  "manifest_total": 983,
+  "processed": 0,
+  "reused": 975,
+  "fallback_count": 0,
+  "device": "cpu",
+  "seed": 539,
+  "model_load_runtime_seconds": 0.0,
+  "total_runtime_seconds": 1.0084928239994042,
+  "inference_strategy": "three independent workers, two CPU threads each; identical frozen SAM settings",
+  "already_valid_before_parallel": 483,
+  "newly_generated_in_parallel": 492,
+  "parallel_worker_results": [
+    {
+      "worker": 0,
+      "crop_root": "/home/ubuntu/P3_real_run/sam_parallel_shards/worker_0",
+      "manifest_path": "/home/ubuntu/P3_real_run/sam_parallel_shards/worker_0/crop_manifest.csv",
+      "settings_path": "/home/ubuntu/P3_real_run/sam_parallel_shards/worker_0/settings.json",
+      "settings_sha256": "e387860b00ccef2a4c2e176f2fae541d6cd493f41b9a83ac2b2590ae5c148c74",
+      "requested": 164,
+      "manifest_total": 164,
+      "processed": 164,
+      "reused": 0,
+      "fallback_count": 0,
+      "device": "cpu",
+      "seed": 539,
+      "model_load_runtime_seconds": 1.211215940999864,
+      "total_runtime_seconds": 963.6441517570001
+    },
+    {
+      "worker": 1,
+      "crop_root": "/home/ubuntu/P3_real_run/sam_parallel_shards/worker_1",
+      "manifest_path": "/home/ubuntu/P3_real_run/sam_parallel_shards/worker_1/crop_manifest.csv",
+      "settings_path": "/home/ubuntu/P3_real_run/sam_parallel_shards/worker_1/settings.json",
+      "settings_sha256": "e387860b00ccef2a4c2e176f2fae541d6cd493f41b9a83ac2b2590ae5c148c74",
+      "requested": 164,
+      "manifest_total": 164,
+      "processed": 164,
+      "reused": 0,
+      "fallback_count": 0,
+      "device": "cpu",
+      "seed": 539,
+      "model_load_runtime_seconds": 1.2112182549999488,
+      "total_runtime_seconds": 963.9403876689994
+    },
+    {
+      "worker": 2,
+      "crop_root": "/home/ubuntu/P3_real_run/sam_parallel_shards/worker_2",
+      "manifest_path": "/home/ubuntu/P3_real_run/sam_parallel_shards/worker_2/crop_manifest.csv",
+      "settings_path": "/home/ubuntu/P3_real_run/sam_parallel_shards/worker_2/settings.json",
+      "settings_sha256": "e387860b00ccef2a4c2e176f2fae541d6cd493f41b9a83ac2b2590ae5c148c74",
+      "requested": 164,
+      "manifest_total": 164,
+      "processed": 164,
+      "reused": 0,
+      "fallback_count": 0,
+      "device": "cpu",
+      "seed": 539,
+      "model_load_runtime_seconds": 1.2114573839999139,
+      "total_runtime_seconds": 963.4157628620005
+    }
+  ],
+  "parallel_stage_wall_seconds": 970.7308481340006,
+  "runtime_note": "total_runtime_seconds/model_load_runtime_seconds describe final cache validation only; worker results and per-image manifest contain actual SAM inference runtimes. Earlier sequential crops are preserved."
+}

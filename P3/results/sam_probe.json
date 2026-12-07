@@ -1,0 +1,15 @@
+{
+  "crop_root": "/home/ubuntu/P3_real_run/sam_crop_cache",
+  "manifest_path": "/home/ubuntu/P3_real_run/sam_crop_cache/crop_manifest.csv",
+  "settings_path": "/home/ubuntu/P3_real_run/sam_crop_cache/settings.json",
+  "settings_sha256": "e387860b00ccef2a4c2e176f2fae541d6cd493f41b9a83ac2b2590ae5c148c74",
+  "requested": 9,
+  "manifest_total": 9,
+  "processed": 9,
+  "reused": 0,
+  "fallback_count": 0,
+  "device": "cpu",
+  "seed": 539,
+  "model_load_runtime_seconds": 1.9415056699999695,
+  "total_runtime_seconds": 56.4134695759999
+}

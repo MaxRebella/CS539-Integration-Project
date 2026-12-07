@@ -1,0 +1,163 @@
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing real pilot notebook cell 0: # P3 — Real-data matched pilot: SAM crops vs. no SAM
+Executing real pilot notebook cell 1: from pathlib import Path
+REAL DATA, REAL MOBILENETV2; no synthetic or substitute-model results
+torch 2.15.0+cpu torchvision 0.29.2+cpu sklearn 1.9.1
+CUDA available: False CPU threads: 3
+Saved executed pilot cell 1
+Executing real pilot notebook cell 2: ## 1. Embedded, reproducible training modules
+Executing real pilot notebook cell 3: MODULE_SOURCES = {'p3_data.py': '"""P3 Data preparation:Compatible P1 Initial split,Support formal physical leaf grouping."""\nfrom __future__ im
+Embedded modules ready.
+Saved executed pilot cell 3
+Executing real pilot notebook cell 4: ## 2. Shared pilot data and configuration
+Executing real pilot notebook cell 5: rows = load_manifest(RUN_ROOT / 'split_manifest.csv', DATA_ROOT)
+REAL matched pilot: 300 train 675 dev; excluded training duplicates: 5
+Both arms use the same configuration: {
+  "seed": 539,
+  "batch_size": 32,
+  "num_workers": 0,
+  "head_epochs": 2,
+  "finetune_epochs": 1,
+  "patience": 5,
+  "head_lr": 0.001,
+  "backbone_lr": 0.0001,
+  "weight_decay": 0.0001,
+  "device": "cpu",
+  "min_threshold_accuracy": 0.9,
+  "min_threshold_coverage": 0.1,
+  "min_threshold_accepted": 30
+}
+Final test and PlantDoc classification: OFF
+Saved executed pilot cell 5
+Executing real pilot notebook cell 6: ## 3. No-SAM arm: real training and dev checkpoint selection
+Executing real pilot notebook cell 7: no_sam = train_arm(train_rows, dev_rows, OUTPUT / 'no_sam', config,
+[no_sam] epoch=1/3 phase=head epoch_seed=539
+[no_sam] epoch=1 train_loss=1.1055 train_acc=0.4100 dev_acc=0.3985 dev_macro_f1=0.3670 best_epoch=1 bad_epochs=0
+[no_sam] epoch=2/3 phase=head epoch_seed=540
+[no_sam] epoch=2 train_loss=0.7871 train_acc=0.6300 dev_acc=0.8089 dev_macro_f1=0.7571 best_epoch=2 bad_epochs=0
+[no_sam] epoch=3/3 phase=finetune epoch_seed=541
+[no_sam] epoch=3 train_loss=0.4201 train_acc=0.8200 dev_acc=0.8904 dev_macro_f1=0.8823 best_epoch=3 bad_epochs=0
+{
+  "arm": "no_sam",
+  "best_epoch": 3,
+  "train_n": 300,
+  "dev_n": 675,
+  "metrics": {
+    "accuracy": 0.8903703703703704,
+    "macro_f1": 0.8823371694655803,
+    "per_class_recall": {
+      "healthy": 0.9705882352941176,
+      "early_blight": 0.9133333333333333,
+      "late_blight": 0.8118466898954704
+    },
+    "support": {
+      "healthy": 238,
+      "early_blight": 150,
+      "late_blight": 287
+    },
+    "confusion_matrix": [
+      [
+        231,
+        3,
+        4
+      ],
+      [
+        6,
+        137,
+        7
+      ],
+      [
+        1,
+        53,
+        233
+      ]
+    ],
+    "n": 675
+  }
+}
+Saved executed pilot cell 7
+Executing real pilot notebook cell 8: ## 4. SAM-crop arm: same training recipe and IDs
+Executing real pilot notebook cell 9: sam = train_arm(train_rows, dev_rows, OUTPUT / 'sam_crop', config,
+[sam_crop] epoch=1/3 phase=head epoch_seed=539
+[sam_crop] epoch=1 train_loss=1.0928 train_acc=0.4400 dev_acc=0.4119 dev_macro_f1=0.3795 best_epoch=1 bad_epochs=0
+[sam_crop] epoch=2/3 phase=head epoch_seed=540
+[sam_crop] epoch=2 train_loss=0.7993 train_acc=0.6233 dev_acc=0.8059 dev_macro_f1=0.7313 best_epoch=2 bad_epochs=0
+[sam_crop] epoch=3/3 phase=finetune epoch_seed=541
+[sam_crop] epoch=3 train_loss=0.4500 train_acc=0.8133 dev_acc=0.7393 dev_macro_f1=0.7297 best_epoch=2 bad_epochs=1
+{
+  "arm": "sam_crop",
+  "best_epoch": 2,
+  "train_n": 300,
+  "dev_n": 675,
+  "metrics": {
+    "accuracy": 0.8059259259259259,
+    "macro_f1": 0.7313365358370141,
+    "per_class_recall": {
+      "healthy": 0.9537815126050421,
+      "early_blight": 0.2866666666666667,
+      "late_blight": 0.9547038327526133
+    },
+    "support": {
+      "healthy": 238,
+      "early_blight": 150,
+      "late_blight": 287
+    },
+    "confusion_matrix": [
+      [
+        227,
+        1,
+        10
+      ],
+      [
+        7,
+        43,
+        100
+      ],
+      [
+        2,
+        11,
+        274
+      ]
+    ],
+    "n": 675
+  }
+}
+Saved executed pilot cell 9
+Executing real pilot notebook cell 10: ## 5. Verified matched comparison and genuine development plots
+Executing real pilot notebook cell 11: assert no_sam['config'] == sam['config']
+[
+  {
+    "mode": "REAL_MATCHED_PILOT_300_TRAIN",
+    "arm": "no_sam",
+    "train_n": 300,
+    "dev_n": 675,
+    "best_epoch": 3,
+    "dev_accuracy": 0.8903703703703704,
+    "dev_macro_f1": 0.8823371694655803,
+    "recall_healthy": 0.9705882352941176,
+    "recall_early_blight": 0.9133333333333333,
+    "recall_late_blight": 0.8118466898954704,
+    "threshold": 0.4926656484603882,
+    "coverage": 0.9807407407407407,
+    "accepted_accuracy": 0.9003021148036254
+  },
+  {
+    "mode": "REAL_MATCHED_PILOT_300_TRAIN",
+    "arm": "sam_crop",
+    "train_n": 300,
+    "dev_n": 675,
+    "best_epoch": 2,
+    "dev_accuracy": 0.8059259259259259,
+    "dev_macro_f1": 0.7313365358370141,
+    "recall_healthy": 0.9537815126050421,
+    "recall_early_blight": 0.2866666666666667,
+    "recall_late_blight": 0.9547038327526133,
+    "threshold": 0.5081413984298706,
+    "coverage": 0.6874074074074074,
+    "accepted_accuracy": 0.9008620689655172
+  }
+]
+Thresholds were selected on dev; softmax scores are uncalibrated and are not guaranteed correctness probabilities.
+REAL matched pilot finished: /home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1
+Saved executed pilot cell 11
+REAL executed matched pilot notebook saved: /home/ubuntu/P3_real_run/P3_Real_Matched_Pilot.ipynb

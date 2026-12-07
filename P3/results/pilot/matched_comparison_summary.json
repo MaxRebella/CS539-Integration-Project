@@ -1,0 +1,368 @@
+{
+  "synthetic_data_used": false,
+  "training_size": 300,
+  "development_size": 675,
+  "arms": [
+    {
+      "status": "completed",
+      "arm": "no_sam",
+      "class_names": [
+        "healthy",
+        "early_blight",
+        "late_blight"
+      ],
+      "config": {
+        "seed": 539,
+        "batch_size": 32,
+        "head_epochs": 2,
+        "finetune_epochs": 1,
+        "patience": 5,
+        "head_lr": 0.001,
+        "backbone_lr": 0.0001,
+        "weight_decay": 0.0001,
+        "num_workers": 0,
+        "min_threshold_accuracy": 0.9,
+        "min_threshold_coverage": 0.1,
+        "min_threshold_accepted": 30,
+        "device": "cpu",
+        "finetune_from": 14,
+        "freeze_backbone_bn": true
+      },
+      "data_fingerprint": "43978c5493074595fdebb4383c99160c8fa33973623b5cbdf4bfde72243ec95d",
+      "train_fingerprint": "7b9b3ef4fe81022958b77fc63f0554a18c1810983b022c010c221e86a0793fb4",
+      "dev_fingerprint": "10448630fcb75484b152ceb21d4a30eb2a2d4ea27fde95eec32a5d8cd6e3ce05",
+      "split_fingerprints": {
+        "train": "7b9b3ef4fe81022958b77fc63f0554a18c1810983b022c010c221e86a0793fb4",
+        "dev": "10448630fcb75484b152ceb21d4a30eb2a2d4ea27fde95eec32a5d8cd6e3ce05"
+      },
+      "split_fingerprint": "d0307a758d88a1453e4061bf57022007b8daa65de40af1da3221b20fc5eed30f",
+      "input_fingerprints": {
+        "train": "f8740fc6801b3aef64e109292a91fedcb5b5b4cfa749c334c23c10c693c81243",
+        "dev": "12ee585d6c434c3db8c3014c918cdc83e7da4117ceaaf319b64dfd7f9f152951"
+      },
+      "weights_initialization": "IMAGENET1K_V1",
+      "trained_n": 300,
+      "train_n": 300,
+      "dev_n": 675,
+      "train_class_counts": [
+        100,
+        100,
+        100
+      ],
+      "class_weights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "class_weight_source": "train_only",
+      "best_epoch": 3,
+      "best_dev_macro_f1": 0.8823371694655803,
+      "metrics": {
+        "accuracy": 0.8903703703703704,
+        "macro_f1": 0.8823371694655803,
+        "per_class_recall": {
+          "healthy": 0.9705882352941176,
+          "early_blight": 0.9133333333333333,
+          "late_blight": 0.8118466898954704
+        },
+        "support": {
+          "healthy": 238,
+          "early_blight": 150,
+          "late_blight": 287
+        },
+        "confusion_matrix": [
+          [
+            231,
+            3,
+            4
+          ],
+          [
+            6,
+            137,
+            7
+          ],
+          [
+            1,
+            53,
+            233
+          ]
+        ],
+        "n": 675
+      },
+      "dev_metrics": {
+        "accuracy": 0.8903703703703704,
+        "macro_f1": 0.8823371694655803,
+        "per_class_recall": {
+          "healthy": 0.9705882352941176,
+          "early_blight": 0.9133333333333333,
+          "late_blight": 0.8118466898954704
+        },
+        "support": {
+          "healthy": 238,
+          "early_blight": 150,
+          "late_blight": 287
+        },
+        "confusion_matrix": [
+          [
+            231,
+            3,
+            4
+          ],
+          [
+            6,
+            137,
+            7
+          ],
+          [
+            1,
+            53,
+            233
+          ]
+        ],
+        "n": 675
+      },
+      "checkpoint_path": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/no_sam/best.pt",
+      "requested_epoch_budget": 3,
+      "epochs_completed": 3,
+      "head_epochs_completed": 2,
+      "finetune_epochs_completed": 1,
+      "stop_reason": "epoch_budget_exhausted",
+      "early_stopping_policy": "reset_patience_at_finetune_start_keep_global_best",
+      "early_stopping_state": {
+        "bad_epochs": 0,
+        "stopped": false
+      },
+      "threshold": 0.4926656484603882,
+      "threshold_policy": {
+        "threshold": 0.4926656484603882,
+        "status": "selected",
+        "n": 675,
+        "min_accuracy": 0.9,
+        "min_coverage": 0.1,
+        "requested_min_accepted": 30,
+        "effective_min_accepted": 30,
+        "required_accepted": 68,
+        "accepted": 662,
+        "accepted_correct": 596,
+        "coverage": 0.9807407407407407,
+        "accepted_accuracy": 0.9003021148036254,
+        "comparison": "confidence >= threshold",
+        "selection_split": "dev",
+        "selection_rule": "maximum_coverage_then_lowest_threshold",
+        "confidence_note": "Softmax confidence is an uncalibrated model score, not a verified probability of correctness. Development accepted accuracy does not guarantee test accuracy.",
+        "candidate_count": 675
+      },
+      "coverage": 0.9807407407407407,
+      "accepted": 662,
+      "accepted_accuracy": 0.9003021148036254,
+      "confidence_note": "Softmax confidence is an uncalibrated model score, not a verified probability of correctness. Development accepted accuracy does not guarantee test accuracy.",
+      "sam_frozen": true,
+      "sam_used": false,
+      "final_test_enabled": false,
+      "sam_cache_path_policy": "crop_root/(image_id + '.png')",
+      "sam_cache_format": "lossless_png",
+      "test_evaluated": false,
+      "reproducibility": "same_seed_recipe_and_epoch_seed_not_strict_gpu_bitwise",
+      "environment": {
+        "python": "3.12.3",
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu"
+      },
+      "artifacts": {
+        "config.json": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/no_sam/config.json",
+        "history.csv": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/no_sam/history.csv",
+        "best.pt": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/no_sam/best.pt",
+        "last.pt": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/no_sam/last.pt",
+        "dev_predictions.csv": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/no_sam/dev_predictions.csv",
+        "dev_metrics.json": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/no_sam/dev_metrics.json",
+        "confusion.png": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/no_sam/confusion.png",
+        "history.png": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/no_sam/history.png",
+        "summary.json": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/no_sam/summary.json"
+      }
+    },
+    {
+      "status": "completed",
+      "arm": "sam_crop",
+      "class_names": [
+        "healthy",
+        "early_blight",
+        "late_blight"
+      ],
+      "config": {
+        "seed": 539,
+        "batch_size": 32,
+        "head_epochs": 2,
+        "finetune_epochs": 1,
+        "patience": 5,
+        "head_lr": 0.001,
+        "backbone_lr": 0.0001,
+        "weight_decay": 0.0001,
+        "num_workers": 0,
+        "min_threshold_accuracy": 0.9,
+        "min_threshold_coverage": 0.1,
+        "min_threshold_accepted": 30,
+        "device": "cpu",
+        "finetune_from": 14,
+        "freeze_backbone_bn": true
+      },
+      "data_fingerprint": "a1c10960d69c8a79d1124e292bf56e1cc3a45d50701050d472e3e4aa060dc6f7",
+      "train_fingerprint": "7b9b3ef4fe81022958b77fc63f0554a18c1810983b022c010c221e86a0793fb4",
+      "dev_fingerprint": "10448630fcb75484b152ceb21d4a30eb2a2d4ea27fde95eec32a5d8cd6e3ce05",
+      "split_fingerprints": {
+        "train": "7b9b3ef4fe81022958b77fc63f0554a18c1810983b022c010c221e86a0793fb4",
+        "dev": "10448630fcb75484b152ceb21d4a30eb2a2d4ea27fde95eec32a5d8cd6e3ce05"
+      },
+      "split_fingerprint": "d0307a758d88a1453e4061bf57022007b8daa65de40af1da3221b20fc5eed30f",
+      "input_fingerprints": {
+        "train": "daf176d2144db7faaa5af0eb8c4d60830ee5908fa4655aff812caa52affb9465",
+        "dev": "235164047b112f879ca130234bce26c58b941cd890875003b8843d083afdcfea"
+      },
+      "weights_initialization": "IMAGENET1K_V1",
+      "trained_n": 300,
+      "train_n": 300,
+      "dev_n": 675,
+      "train_class_counts": [
+        100,
+        100,
+        100
+      ],
+      "class_weights": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "class_weight_source": "train_only",
+      "best_epoch": 2,
+      "best_dev_macro_f1": 0.7313365358370141,
+      "metrics": {
+        "accuracy": 0.8059259259259259,
+        "macro_f1": 0.7313365358370141,
+        "per_class_recall": {
+          "healthy": 0.9537815126050421,
+          "early_blight": 0.2866666666666667,
+          "late_blight": 0.9547038327526133
+        },
+        "support": {
+          "healthy": 238,
+          "early_blight": 150,
+          "late_blight": 287
+        },
+        "confusion_matrix": [
+          [
+            227,
+            1,
+            10
+          ],
+          [
+            7,
+            43,
+            100
+          ],
+          [
+            2,
+            11,
+            274
+          ]
+        ],
+        "n": 675
+      },
+      "dev_metrics": {
+        "accuracy": 0.8059259259259259,
+        "macro_f1": 0.7313365358370141,
+        "per_class_recall": {
+          "healthy": 0.9537815126050421,
+          "early_blight": 0.2866666666666667,
+          "late_blight": 0.9547038327526133
+        },
+        "support": {
+          "healthy": 238,
+          "early_blight": 150,
+          "late_blight": 287
+        },
+        "confusion_matrix": [
+          [
+            227,
+            1,
+            10
+          ],
+          [
+            7,
+            43,
+            100
+          ],
+          [
+            2,
+            11,
+            274
+          ]
+        ],
+        "n": 675
+      },
+      "checkpoint_path": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/best.pt",
+      "requested_epoch_budget": 3,
+      "epochs_completed": 3,
+      "head_epochs_completed": 2,
+      "finetune_epochs_completed": 1,
+      "stop_reason": "epoch_budget_exhausted",
+      "early_stopping_policy": "reset_patience_at_finetune_start_keep_global_best",
+      "early_stopping_state": {
+        "bad_epochs": 1,
+        "stopped": false
+      },
+      "threshold": 0.5081413984298706,
+      "threshold_policy": {
+        "threshold": 0.5081413984298706,
+        "status": "selected",
+        "n": 675,
+        "min_accuracy": 0.9,
+        "min_coverage": 0.1,
+        "requested_min_accepted": 30,
+        "effective_min_accepted": 30,
+        "required_accepted": 68,
+        "accepted": 464,
+        "accepted_correct": 418,
+        "coverage": 0.6874074074074074,
+        "accepted_accuracy": 0.9008620689655172,
+        "comparison": "confidence >= threshold",
+        "selection_split": "dev",
+        "selection_rule": "maximum_coverage_then_lowest_threshold",
+        "confidence_note": "Softmax confidence is an uncalibrated model score, not a verified probability of correctness. Development accepted accuracy does not guarantee test accuracy.",
+        "candidate_count": 675
+      },
+      "coverage": 0.6874074074074074,
+      "accepted": 464,
+      "accepted_accuracy": 0.9008620689655172,
+      "confidence_note": "Softmax confidence is an uncalibrated model score, not a verified probability of correctness. Development accepted accuracy does not guarantee test accuracy.",
+      "sam_frozen": true,
+      "sam_used": true,
+      "final_test_enabled": false,
+      "sam_cache_path_policy": "crop_root/(image_id + '.png')",
+      "sam_cache_format": "lossless_png",
+      "test_evaluated": false,
+      "reproducibility": "same_seed_recipe_and_epoch_seed_not_strict_gpu_bitwise",
+      "environment": {
+        "python": "3.12.3",
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu"
+      },
+      "artifacts": {
+        "config.json": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/config.json",
+        "history.csv": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/history.csv",
+        "best.pt": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/best.pt",
+        "last.pt": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/last.pt",
+        "dev_predictions.csv": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/dev_predictions.csv",
+        "dev_metrics.json": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/dev_metrics.json",
+        "confusion.png": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/confusion.png",
+        "history.png": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/history.png",
+        "summary.json": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/summary.json"
+      }
+    }
+  ],
+  "final_test_evaluated": false,
+  "plantdoc_evaluated": false,
+  "note": "Preliminary image-level split; exact duplicates excluded from training; physical leaf grouping not verified. Full baseline is a separate reference, not one arm of this 300-image comparison."
+}
