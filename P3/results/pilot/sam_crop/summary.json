@@ -1,0 +1,179 @@
+{
+  "accepted": 464,
+  "accepted_accuracy": 0.9008620689655172,
+  "arm": "sam_crop",
+  "artifacts": {
+    "best.pt": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/best.pt",
+    "config.json": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/config.json",
+    "confusion.png": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/confusion.png",
+    "dev_metrics.json": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/dev_metrics.json",
+    "dev_predictions.csv": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/dev_predictions.csv",
+    "history.csv": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/history.csv",
+    "history.png": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/history.png",
+    "last.pt": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/last.pt",
+    "summary.json": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/summary.json"
+  },
+  "best_dev_macro_f1": 0.7313365358370141,
+  "best_epoch": 2,
+  "checkpoint_path": "/home/ubuntu/P3_real_run/runs/pilot/real_cpu_v1/sam_crop/best.pt",
+  "class_names": [
+    "healthy",
+    "early_blight",
+    "late_blight"
+  ],
+  "class_weight_source": "train_only",
+  "class_weights": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "confidence_note": "Softmax confidence is an uncalibrated model score, not a verified probability of correctness. Development accepted accuracy does not guarantee test accuracy.",
+  "config": {
+    "backbone_lr": 0.0001,
+    "batch_size": 32,
+    "device": "cpu",
+    "finetune_epochs": 1,
+    "finetune_from": 14,
+    "freeze_backbone_bn": true,
+    "head_epochs": 2,
+    "head_lr": 0.001,
+    "min_threshold_accepted": 30,
+    "min_threshold_accuracy": 0.9,
+    "min_threshold_coverage": 0.1,
+    "num_workers": 0,
+    "patience": 5,
+    "seed": 539,
+    "weight_decay": 0.0001
+  },
+  "coverage": 0.6874074074074074,
+  "data_fingerprint": "a1c10960d69c8a79d1124e292bf56e1cc3a45d50701050d472e3e4aa060dc6f7",
+  "dev_fingerprint": "10448630fcb75484b152ceb21d4a30eb2a2d4ea27fde95eec32a5d8cd6e3ce05",
+  "dev_metrics": {
+    "accuracy": 0.8059259259259259,
+    "confusion_matrix": [
+      [
+        227,
+        1,
+        10
+      ],
+      [
+        7,
+        43,
+        100
+      ],
+      [
+        2,
+        11,
+        274
+      ]
+    ],
+    "macro_f1": 0.7313365358370141,
+    "n": 675,
+    "per_class_recall": {
+      "early_blight": 0.2866666666666667,
+      "healthy": 0.9537815126050421,
+      "late_blight": 0.9547038327526133
+    },
+    "support": {
+      "early_blight": 150,
+      "healthy": 238,
+      "late_blight": 287
+    }
+  },
+  "dev_n": 675,
+  "early_stopping_policy": "reset_patience_at_finetune_start_keep_global_best",
+  "early_stopping_state": {
+    "bad_epochs": 1,
+    "stopped": false
+  },
+  "environment": {
+    "device": "cpu",
+    "numpy": "2.5.4",
+    "python": "3.12.3",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu"
+  },
+  "epochs_completed": 3,
+  "final_test_enabled": false,
+  "finetune_epochs_completed": 1,
+  "head_epochs_completed": 2,
+  "input_fingerprints": {
+    "dev": "235164047b112f879ca130234bce26c58b941cd890875003b8843d083afdcfea",
+    "train": "daf176d2144db7faaa5af0eb8c4d60830ee5908fa4655aff812caa52affb9465"
+  },
+  "metrics": {
+    "accuracy": 0.8059259259259259,
+    "confusion_matrix": [
+      [
+        227,
+        1,
+        10
+      ],
+      [
+        7,
+        43,
+        100
+      ],
+      [
+        2,
+        11,
+        274
+      ]
+    ],
+    "macro_f1": 0.7313365358370141,
+    "n": 675,
+    "per_class_recall": {
+      "early_blight": 0.2866666666666667,
+      "healthy": 0.9537815126050421,
+      "late_blight": 0.9547038327526133
+    },
+    "support": {
+      "early_blight": 150,
+      "healthy": 238,
+      "late_blight": 287
+    }
+  },
+  "reproducibility": "same_seed_recipe_and_epoch_seed_not_strict_gpu_bitwise",
+  "requested_epoch_budget": 3,
+  "sam_cache_format": "lossless_png",
+  "sam_cache_path_policy": "crop_root/(image_id + '.png')",
+  "sam_frozen": true,
+  "sam_used": true,
+  "split_fingerprint": "d0307a758d88a1453e4061bf57022007b8daa65de40af1da3221b20fc5eed30f",
+  "split_fingerprints": {
+    "dev": "10448630fcb75484b152ceb21d4a30eb2a2d4ea27fde95eec32a5d8cd6e3ce05",
+    "train": "7b9b3ef4fe81022958b77fc63f0554a18c1810983b022c010c221e86a0793fb4"
+  },
+  "status": "completed",
+  "stop_reason": "epoch_budget_exhausted",
+  "test_evaluated": false,
+  "threshold": 0.5081413984298706,
+  "threshold_policy": {
+    "accepted": 464,
+    "accepted_accuracy": 0.9008620689655172,
+    "accepted_correct": 418,
+    "candidate_count": 675,
+    "comparison": "confidence >= threshold",
+    "confidence_note": "Softmax confidence is an uncalibrated model score, not a verified probability of correctness. Development accepted accuracy does not guarantee test accuracy.",
+    "coverage": 0.6874074074074074,
+    "effective_min_accepted": 30,
+    "min_accuracy": 0.9,
+    "min_coverage": 0.1,
+    "n": 675,
+    "requested_min_accepted": 30,
+    "required_accepted": 68,
+    "selection_rule": "maximum_coverage_then_lowest_threshold",
+    "selection_split": "dev",
+    "status": "selected",
+    "threshold": 0.5081413984298706
+  },
+  "train_class_counts": [
+    100,
+    100,
+    100
+  ],
+  "train_fingerprint": "7b9b3ef4fe81022958b77fc63f0554a18c1810983b022c010c221e86a0793fb4",
+  "train_n": 300,
+  "trained_n": 300,
+  "weights_initialization": "IMAGENET1K_V1"
+}

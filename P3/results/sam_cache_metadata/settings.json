@@ -1,0 +1,38 @@
+{
+  "settings": {
+    "schema_version": 1,
+    "algorithm": "p2_center_positive_best_mask_square_bbox_v1",
+    "model_id": "facebook/sam2.1-hiera-tiny",
+    "device": "cpu",
+    "seed": 539,
+    "pad": 0.1,
+    "output_size": [
+      224,
+      224
+    ],
+    "point_prompt": "(w/2,h/2), label=1",
+    "multimask_output": true,
+    "mask_selection": "numpy.argmax(scores)",
+    "side_formula": "min(max(xmax-xmin,ymax-ymin)*(1+2*pad),w,h)",
+    "clamp_formula": "min(max(center-side/2,0),dimension-side); int boundaries",
+    "background": "original RGB bbox crop; no mask compositing",
+    "fallback": [
+      "empty_mask",
+      "side<1 or zero-area integer bbox"
+    ],
+    "small_mask_threshold": null,
+    "exif_transpose": false,
+    "resize": "Pillow RGB resize default",
+    "encoding": "lossless PNG; image_id plus .png",
+    "inference": "eval; requires_grad=False; torch.inference_mode; no autocast or hard cast",
+    "strict_deterministic_algorithms": true,
+    "tf32": false,
+    "dependencies": {
+      "torch": "2.15.0+cpu",
+      "numpy": "2.5.4",
+      "Pillow": "13.0.0",
+      "SAM2": "1.0"
+    }
+  },
+  "settings_sha256": "e387860b00ccef2a4c2e176f2fae541d6cd493f41b9a83ac2b2590ae5c148c74"
+}

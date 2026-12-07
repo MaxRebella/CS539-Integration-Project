@@ -1,0 +1,55 @@
+{
+  "data_root": "/home/ubuntu/tomato_data",
+  "split_meta": {
+    "seed": 539,
+    "target_ratios": {
+      "train": 0.7,
+      "dev": 0.15,
+      "test": 0.15
+    },
+    "method": "p1_compatible_stratified_image_split_PRELIMINARY",
+    "physical_leaf_grouping_verified": false,
+    "leaf_id_source": "",
+    "class_names": [
+      "healthy",
+      "early_blight",
+      "late_blight"
+    ],
+    "notes": "Grouped splits target ratios over leaf groups; image counts may differ.",
+    "counts_by_class": {
+      "train": {
+        "healthy": 1114,
+        "early_blight": 700,
+        "late_blight": 1336
+      },
+      "dev": {
+        "healthy": 238,
+        "early_blight": 150,
+        "late_blight": 287
+      },
+      "test": {
+        "healthy": 239,
+        "early_blight": 150,
+        "late_blight": 286
+      }
+    },
+    "counts": {
+      "train": 3150,
+      "dev": 675,
+      "test": 675
+    },
+    "all_images_have_leaf_id": false,
+    "cross_split_exact_duplicate_hashes": [
+      "2a05a74db3a270ac0ec77c00ebe89a332eed589819435129cc3c29eb6e701eb2",
+      "4913a3835e692530e507d542caccacc0d0a7b2fd708782cdec6236a1a0dbbcd6",
+      "6e1610d4e0f6f84108af112322d11779254b2b2d41958449c64b0bf938628444",
+      "90220c67ab2c3ed150e93f0c26691d463200e784c74152e62acedac8a4d2d525",
+      "a05e573ae6c4a28b077b8c9d01249be849f4f8e1790b2625b42c6bc01098f718"
+    ],
+    "manifest_sha256": "5bddadc365da8de72a20646f99c6daa8582049ec9feeb771c9a06bf2d3158448"
+  },
+  "elapsed_seconds": 14.895378351211548,
+  "source": "mohanty/PlantVillage:data.zip",
+  "synthetic_data_used": false,
+  "final_test_evaluated": false
+}

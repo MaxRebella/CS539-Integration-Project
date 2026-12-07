@@ -1,0 +1,32 @@
+{
+  "accuracy": 0.8903703703703704,
+  "confusion_matrix": [
+    [
+      231,
+      3,
+      4
+    ],
+    [
+      6,
+      137,
+      7
+    ],
+    [
+      1,
+      53,
+      233
+    ]
+  ],
+  "macro_f1": 0.8823371694655803,
+  "n": 675,
+  "per_class_recall": {
+    "early_blight": 0.9133333333333333,
+    "healthy": 0.9705882352941176,
+    "late_blight": 0.8118466898954704
+  },
+  "support": {
+    "early_blight": 150,
+    "healthy": 238,
+    "late_blight": 287
+  }
+}
